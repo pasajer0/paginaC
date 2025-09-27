@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Áreas de la Informática</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Estilos del encabezado */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        /* Estilos del menú hamburguesa */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            width: 30px;
+            height: 25px;
+            justify-content: space-between;
+        }
+        
+        .menu-toggle span {
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Estilos del contenido principal */
+        main {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a2a6c;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #555;
+        }
+        
+        /* Estadísticas destacadas */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-text {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        /* Estilos de las áreas */
+        .areas-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .area-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .area-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .area-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .area-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .area-card:hover .area-img img {
+            transform: scale(1.1);
+        }
+        
+        .area-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #1a2a6c;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .area-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .area-content h2 {
+            color: #1a2a6c;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .area-content p {
+            margin-bottom: 1.5rem;
+            color: #666;
+            flex-grow: 1;
+        }
+        
+        .area-features {
+            margin-bottom: 1.5rem;
+        }
+        
+        .area-features h3 {
+            font-size: 1.1rem;
+            color: #b21f1f;
+            margin-bottom: 0.5rem;
+        }
+        
+        .area-features ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .area-features li {
+            margin-bottom: 0.3rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .area-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #1a2a6c;
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-align: center;
+            align-self: flex-start;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(to right, #b21f1f, #1a2a6c);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Sección de comparativa */
+        .comparison-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .comparison-section h2 {
+            text-align: center;
+            color: #1a2a6c;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comparison-table th {
+            background-color: #f5f5f5;
+            color: #1a2a6c;
+            font-weight: 600;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        /* Sección de tendencias */
+        .trends-section {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .trends-section h2 {
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .trends-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .trend-item {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .trend-item h3 {
+            margin-bottom: 1rem;
+            color: #fdbb2d;
+        }
+        
+        /* Estilos del video */
+        .video-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .video-section h2 {
+            color: #1a2a6c;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Estilos del pie de página */
+        footer {
+            background: #1a2a6c;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #fdbb2d;
+        }
+        
+        /* Estilos responsivos */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(26, 42, 108, 0.95);
+                padding: 1rem 0;
+                text-align: center;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat-item {
+                margin-bottom: 1rem;
+            }
+            
+            .comparison-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .video-container {
+                padding-bottom: 75%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Encabezado con menú hamburguesa -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-laptop-code"></i>
+                <span>Áreas de la Informática</span>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="mantenimiento.html"><i class="fas fa-tools"></i> Mantenimiento</a></li>
+                    <li><a href="redes.html"><i class="fas fa-network-wired"></i> Redes Informáticas</a></li>
+                    <li><a href="producciones.html"><i class="fas fa-digital-tachograph"></i> Producciones Digitales</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        <section class="hero">
+            <h1>Explora las Áreas de la Informática</h1>
+            <p>Descubre las principales especialidades del mundo de la informática: Mantenimiento, Redes y Producciones Digitales. Cada área ofrece oportunidades únicas y es fundamental para el desarrollo tecnológico actual. Aprende sobre las habilidades requeridas, herramientas utilizadas y las carreras más demandadas en cada campo.</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">+95%</div>
+                    <div class="stat-text">Empresas dependen de la informática</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">+30%</div>
+                    <div class="stat-text">Crecimiento anual en demanda de especialistas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-text">Áreas principales de especialización</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="areas-container">
+            <!-- Área de Mantenimiento -->
+            <div class="area-card">
+                <div class="area-img">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mantenimiento Informático">
+                    <div class="area-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                </div>
+                <div class="area-content">
+                    <h2>Mantenimiento Informático</h2>
+                    <p>El mantenimiento informático se enfoca en garantizar el correcto funcionamiento de los sistemas informáticos, mediante la prevención y corrección de fallos, actualizaciones y optimización del hardware y software. Incluye diagnósticos avanzados, reparación de componentes y gestión de backups para asegurar la continuidad operativa.</p>
+                    
+                    <div class="area-features">
+                        <h3>Habilidades clave:</h3>
+                        <ul>
+                            <li>Diagnóstico y solución de problemas</li>
+                            <li>Conocimiento de hardware y software</li>
+                            <li>Gestión de sistemas operativos</li>
+                            <li>Planificación de mantenimiento preventivo</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="mantenimiento.html" class="btn">Ver más</a>
+                </div>
+            </div>
+            
+            <!-- Área de Redes -->
+            <div class="area-card">
+                <div class="area-img">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Redes Informáticas">
+                    <div class="area-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                </div>
+                <div class="area-content">
+                    <h2>Redes Informáticas</h2>
+                    <p>Las redes informáticas permiten la comunicación y el intercambio de información entre dispositivos. Esta área abarca desde la configuración de redes locales hasta la gestión de infraestructuras de telecomunicaciones complejas, incluyendo protocolos de seguridad, VPNs y optimización de ancho de banda.</p>
+                    
+                    <div class="area-features">
+                        <h3>Habilidades clave:</h3>
+                        <ul>
+                            <li>Configuración de routers y switches</li>
+                            <li>Gestión de protocolos de red (TCP/IP)</li>
+                            <li>Seguridad de redes y firewalls</li>
+                            <li>Resolución de problemas de conectividad</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="redes.html" class="btn">Ver más</a>
+                </div>
+            </div>
+            
+            <!-- Área de Producciones Digitales -->
+            <div class="area-card">
+                <div class="area-img">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Producciones Digitales">
+                    <div class="area-icon">
+                        <i class="fas fa-digital-tachograph"></i>
+                    </div>
+                </div>
+                <div class="area-content">
+                    <h2>Producciones Digitales</h2>
+                    <p>Las producciones digitales combinan creatividad y tecnología para crear contenido multimedia, aplicaciones, videojuegos y experiencias interactivas que enriquecen la comunicación en el mundo digital. Involucra herramientas de diseño gráfico, edición de video y desarrollo de realidad virtual.</p>
+                    
+                    <div class="area-features">
+                        <h3>Habilidades clave:</h3>
+                        <ul>
+                            <li>Diseño gráfico y UX/UI</li>
+                            <li>Programación y desarrollo web</li>
+                            <li>Edición de video y audio</li>
+                            <li>Gestión de proyectos digitales</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="producciones.html" class="btn">Ver más</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección de comparativa -->
+        <section class="comparison-section">
+            <h2>Comparativa entre las Áreas de la Informática</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Mantenimiento</th>
+                        <th>Redes</th>
+                        <th>Producciones Digitales</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Enfoque principal</td>
+                        <td>Hardware y software de equipos</td>
+                        <td>Conectividad y comunicación</td>
+                        <td>Contenido y experiencias digitales</td>
+                    </tr>
+                    <tr>
+                        <td>Demanda laboral</td>
+                        <td>Alta (empresas de todos los sectores)</td>
+                        <td>Muy alta (especialmente en telecomunicaciones)</td>
+                        <td>En crecimiento (sector creativo y tecnológico)</td>
+                    </tr>
+                    <tr>
+                        <td>Salario promedio</td>
+                        <td>$35,000 - $55,000 anuales</td>
+                        <td>$45,000 - $75,000 anuales</td>
+                        <td>$40,000 - $65,000 anuales</td>
+                    </tr>
+                    <tr>
+                        <td>Tecnologías clave</td>
+                        <td>Sistemas operativos, diagnósticos, reparación</td>
+                        <td>Protocolos de red, seguridad, servidores</td>
+                        <td>Herramientas de diseño, programación, edición</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="text-align: center; color: #666; font-style: italic;">* Los salarios son estimaciones basadas en datos del mercado laboral actual</p>
+        </section>
+        
+        <!-- Sección de tendencias -->
+        <section class="trends-section">
+            <h2>Tendencias Actuales en Informática</h2>
+            <div class="trends-container">
+                <div class="trend-item">
+                    <h3>Inteligencia Artificial</h3>
+                    <p>La IA está transformando todas las áreas de la informática, desde el mantenimiento predictivo hasta la creación de contenido automatizado.</p>
+                </div>
+                <div class="trend-item">
+                    <h3>Ciberseguridad</h3>
+                    <p>Con el aumento de ciberamenazas, la seguridad informática se ha vuelto crucial en todas las especialidades.</p>
+                </div>
+                <div class="trend-item">
+                    <h3>Computación en la Nube</h3>
+                    <p>La migración a la nube está redefiniendo cómo se gestionan los sistemas, redes y producciones digitales.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección de video introductorio -->
+        <section class="video-section">
+            <h2>Introducción a las Áreas de la Informática</h2>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/XcXDhoojDS4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Áreas de la Informática. Todos los derechos reservados.</p>
+            <p>Desarrollado con pasión por la tecnología y la educación. Únete a nuestra comunidad para estar al día con las últimas tendencias en informática.</p>
+            <div class="social-icons">
+                <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://wa.me/33699762?text=Hola%20quiero%20más%20información" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script para el menú hamburguesa -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            menuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                
+                // Animación del menú hamburguesa
+                const spans = menuToggle.querySelectorAll('span');
+                if (navMenu.classList.contains('active')) {
+                    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                    spans[1].style.opacity = '0';
+                    spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+                } else {
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                }
+            });
+            
+            // Cerrar menú al hacer clic en un enlace
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                    const spans = menuToggle.querySelectorAll('span');
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                });
+            });
+            
+            // Efecto de aparición gradual para las tarjetas
+            const areaCards = document.querySelectorAll('.area-card');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            areaCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
